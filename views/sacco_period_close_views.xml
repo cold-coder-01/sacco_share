@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sacco_period_close_list" model="ir.ui.view">
+        <field name="name">sacco.period.close.list</field>
+        <field name="model">sacco.period.close</field>
+        <field name="arch" type="xml">
+            <list string="Period Closing">
+                <field name="period_end"/>
+                <field name="company_id"/>
+                <field name="state" widget="badge"/>
+                <field name="draft_savings_transaction_count"/>
+                <field name="draft_share_count"/>
+                <field name="suspense_balance"/>
+                <field name="unconfirmed_transfer_count"/>
+                <field name="finalized_on"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sacco_period_close_form" model="ir.ui.view">
+        <field name="name">sacco.period.close.form</field>
+        <field name="model">sacco.period.close</field>
+        <field name="arch" type="xml">
+            <form string="Period Close">
+                <header>
+                    <button
+                        name="action_finalize"
+                        type="object"
+                        string="Finalize Hard Lock"
+                        class="btn-primary"
+                        invisible="state == 'finalized'"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,finalized"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="period_end"/>
+                            <field name="checklist_ok" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="finalized_by" readonly="1"/>
+                            <field name="finalized_on" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Checklist">
+                        <field name="draft_savings_transaction_count" readonly="1"/>
+                        <field name="draft_share_count" readonly="1"/>
+                        <field name="suspense_balance" readonly="1"/>
+                        <field name="unconfirmed_transfer_count" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="notes" placeholder="Closing notes or audit observations..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sacco_period_close_search" model="ir.ui.view">
+        <field name="name">sacco.period.close.search</field>
+        <field name="model">sacco.period.close</field>
+        <field name="arch" type="xml">
+            <search string="Period Close">
+                <field name="company_id"/>
+                <field name="period_end"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Finalized" name="finalized" domain="[('state', '=', 'finalized')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sacco_period_close" model="ir.actions.act_window">
+        <field name="name">Period Closing</field>
+        <field name="res_model">sacco.period.close</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sacco_period_close_search"/>
+    </record>
+
+    <menuitem
+        id="menu_sacco_period_close"
+        name="Period Closing"
+        parent="menu_sacco_finance"
+        action="action_sacco_period_close"
+        sequence="60"
+        groups="account.group_account_manager"
+    />
+</odoo>

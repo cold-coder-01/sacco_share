@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sacco_dividend_wizard_form" model="ir.ui.view">
+        <field name="name">sacco.dividend.wizard.form</field>
+        <field name="model">sacco.dividend.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Dividend Distribution">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="total_profit" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="auto_capitalize"/>
+                        </group>
+                    </group>
+                    <group string="Computation Summary" invisible="not line_ids">
+                        <field name="total_weight" readonly="1"/>
+                    </group>
+                    <field name="line_ids" nolabel="1" readonly="1">
+                        <list string="Dividend Lines" create="0" delete="0" edit="0">
+                            <field name="partner_id"/>
+                            <field name="weight"/>
+                            <field name="dividend_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_calculate" string="Calculate" type="object" class="btn-secondary"/>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sacco_dividend_wizard" model="ir.actions.act_window">
+        <field name="name">Dividends</field>
+        <field name="res_model">sacco.dividend.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_start_date': context_today(), 'default_end_date': context_today()}</field>
+    </record>
+
+    <menuitem
+        id="menu_sacco_dividend"
+        name="Dividends"
+        parent="menu_sacco_finance"
+        action="action_sacco_dividend_wizard"
+        sequence="20"
+        groups="sacco_base.group_sacco_teller,sacco_base.group_sacco_manager"
+    />
+</odoo>

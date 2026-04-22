@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sacco_savings_transaction_form_inherit_accounting_bridge" model="ir.ui.view">
+        <field name="name">sacco.savings.transaction.form.accounting.bridge</field>
+        <field name="model">sacco.savings.transaction</field>
+        <field name="inherit_id" ref="sacco_savings.view_sacco_savings_transaction_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_view_journal_entry"
+                    type="object"
+                    string="View Journal Entry"
+                    class="btn-secondary"
+                    invisible="not move_id"
+                />
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group string="Statement Mapping">
+                    <field name="bank_reference"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sacco_loan_form_inherit_accounting_bridge" model="ir.ui.view">
+        <field name="name">sacco.loan.form.accounting.bridge</field>
+        <field name="model">sacco.loan</field>
+        <field name="inherit_id" ref="sacco_loan.view_sacco_loan_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_view_journal_entry"
+                    type="object"
+                    string="View Journal Entry"
+                    class="btn-secondary"
+                    invisible="not move_id"
+                />
+            </xpath>
+            <xpath expr="//sheet/group[1]/group[2]" position="inside">
+                <field name="move_id" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

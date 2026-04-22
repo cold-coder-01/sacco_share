@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sacco_pearls_report_list" model="ir.ui.view">
+        <field name="name">sacco.pearls.report.list</field>
+        <field name="model">sacco.pearls.report</field>
+        <field name="arch" type="xml">
+            <list string="Executive Dashboards">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="total_savings" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="total_loans" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="total_members"/>
+                <field name="par30_ratio"/>
+                <field name="net_profit" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sacco_pearls_report_search" model="ir.ui.view">
+        <field name="name">sacco.pearls.report.search</field>
+        <field name="model">sacco.pearls.report</field>
+        <field name="arch" type="xml">
+            <search string="Executive Dashboards">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <group expand="0" string="Group By">
+                    <filter string="Branch" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Period End" name="group_date_to" context="{'group_by': 'date_to'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_sacco_pearls_report_pivot" model="ir.ui.view">
+        <field name="name">sacco.pearls.report.pivot</field>
+        <field name="model">sacco.pearls.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Executive Pivot">
+                <field name="company_id" type="row"/>
+                <field name="date_to" interval="month" type="col"/>
+                <field name="total_savings" type="measure"/>
+                <field name="total_loans" type="measure"/>
+                <field name="total_members" type="measure"/>
+                <field name="net_profit" type="measure"/>
+                <field name="par30_ratio" type="measure"/>
+                <field name="protection_ratio" type="measure"/>
+                <field name="liquidity_ratio" type="measure"/>
+                <field name="growth_ratio" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_sacco_pearls_report_form" model="ir.ui.view">
+        <field name="name">sacco.pearls.report.form</field>
+        <field name="model">sacco.pearls.report</field>
+        <field name="arch" type="xml">
+            <form string="Executive Dashboard">
+                <header>
+                    <button name="action_refresh_dashboard" type="object" string="Refresh Dashboard" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_total_savings" type="object" class="oe_stat_button" icon="fa-bank">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Total Savings</span>
+                                <span class="o_stat_value">
+                                    <field name="total_savings" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                </span>
+                            </div>
+                        </button>
+                        <button name="action_view_total_loans" type="object" class="oe_stat_button" icon="fa-money">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Total Loans</span>
+                                <span class="o_stat_value">
+                                    <field name="total_loans" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                </span>
+                            </div>
+                        </button>
+                        <button name="action_view_total_members" type="object" class="oe_stat_button" icon="fa-users">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Total Members</span>
+                                <span class="o_stat_value">
+                                    <field name="total_members"/>
+                                </span>
+                            </div>
+                        </button>
+                        <button name="action_view_par30_loans" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">PAR30 %</span>
+                                <span class="o_stat_value">
+                                    <field name="par30_ratio"/>
+                                </span>
+                            </div>
+                        </button>
+                        <button name="action_view_net_profit_entries" type="object" class="oe_stat_button" icon="fa-line-chart">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Net Profit</span>
+                                <span class="o_stat_value">
+                                    <field name="net_profit" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <group string="PEARLS Ratios">
+                        <group>
+                            <field name="allowance_for_loan_losses" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="delinquent_loans_90" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="protection_ratio" readonly="1"/>
+                            <field name="liquid_assets" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="short_term_payables" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="total_deposits" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="liquidity_ratio" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="total_assets" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="total_assets_last_year" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="growth_ratio" readonly="1"/>
+                            <field name="outstanding_portfolio" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="par30_amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="par30_ratio" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Savings Trend">
+                            <button name="action_open_savings_trend" type="object" string="Open Graph" class="btn-secondary"/>
+                            <field name="savings_trend_line_ids" nolabel="1" mode="list" readonly="1"/>
+                        </page>
+                        <page string="Loan Trend">
+                            <button name="action_open_loan_trend" type="object" string="Open Graph" class="btn-secondary"/>
+                            <field name="loan_trend_line_ids" nolabel="1" mode="list" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sacco_pearls_report_savings_trend_graph" model="ir.ui.view">
+        <field name="name">sacco.pearls.report.savings.trend.graph</field>
+        <field name="model">sacco.pearls.report.savings.trend</field>
+        <field name="arch" type="xml">
+            <graph string="Monthly Savings vs Withdrawals" type="line">
+                <field name="month" interval="month"/>
+                <field name="movement_type"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_sacco_pearls_report_savings_trend_list" model="ir.ui.view">
+        <field name="name">sacco.pearls.report.savings.trend.list</field>
+        <field name="model">sacco.pearls.report.savings.trend</field>
+        <field name="arch" type="xml">
+            <list string="Savings Trend Lines">
+                <field name="month"/>
+                <field name="movement_type"/>
+                <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sacco_pearls_report_loan_trend_graph" model="ir.ui.view">
+        <field name="name">sacco.pearls.report.loan.trend.graph</field>
+        <field name="model">sacco.pearls.report.loan.trend</field>
+        <field name="arch" type="xml">
+            <graph string="Loan Disbursement vs Repayment" type="line">
+                <field name="month" interval="month"/>
+                <field name="movement_type"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_sacco_pearls_report_loan_trend_list" model="ir.ui.view">
+        <field name="name">sacco.pearls.report.loan.trend.list</field>
+        <field name="model">sacco.pearls.report.loan.trend</field>
+        <field name="arch" type="xml">
+            <list string="Loan Trend Lines">
+                <field name="month"/>
+                <field name="movement_type"/>
+                <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sacco_loan_list_inherit_dashboard_metrics" model="ir.ui.view">
+        <field name="name">sacco.loan.list.dashboard.metrics</field>
+        <field name="model">sacco.loan</field>
+        <field name="inherit_id" ref="sacco_loan.view_sacco_loan_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="disbursement_date" optional="hide"/>
+                <field name="days_in_arrears" optional="hide"/>
+                <field name="outstanding_principal" widget="monetary" options="{'currency_field': 'currency_id'}" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sacco_loan_form_inherit_dashboard_metrics" model="ir.ui.view">
+        <field name="name">sacco.loan.form.dashboard.metrics</field>
+        <field name="model">sacco.loan</field>
+        <field name="inherit_id" ref="sacco_loan.view_sacco_loan_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='checker_id']" position="after">
+                <field name="disbursement_date" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='total_amount_paid']" position="after">
+                <field name="days_in_arrears" readonly="1"/>
+                <field name="outstanding_principal" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='repayment_line_ids']/list/field[@name='state']" position="before">
+                <field name="paid_date" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_sacco_pearls_report" model="ir.actions.act_window">
+        <field name="name">Executive Dashboard</field>
+        <field name="res_model">sacco.pearls.report</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="search_view_id" ref="view_sacco_pearls_report_search"/>
+    </record>
+
+    <menuitem
+        id="menu_sacco_pearls_report"
+        name="Executive Dashboard"
+        parent="menu_sacco_finance"
+        action="action_sacco_pearls_report"
+        sequence="5"
+        groups="sacco_base.group_sacco_manager"
+    />
+</odoo>

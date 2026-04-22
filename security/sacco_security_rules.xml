@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="rule_sacco_interbranch_transfer_branch_isolation" model="ir.rule">
+            <field name="name">SACCO Inter-Branch Transfer Branch Isolation</field>
+            <field name="model_id" ref="model_sacco_interbranch_transfer"/>
+            <field name="domain_force">['|', ('from_branch_id', 'in', company_ids), ('to_branch_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('sacco_base.group_sacco_teller')), (4, ref('sacco_base.group_sacco_manager'))]"/>
+        </record>
+
+        <record id="rule_sacco_journal_template_company_isolation" model="ir.rule">
+            <field name="name">SACCO Journal Template Company Isolation</field>
+            <field name="model_id" ref="model_sacco_journal_template"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('sacco_base.group_sacco_manager'))]"/>
+        </record>
+
+        <record id="rule_sacco_journal_template_line_company_isolation" model="ir.rule">
+            <field name="name">SACCO Journal Template Line Company Isolation</field>
+            <field name="model_id" ref="model_sacco_journal_template_line"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('sacco_base.group_sacco_manager'))]"/>
+        </record>
+
+        <record id="rule_sacco_statement_import_company_isolation" model="ir.rule">
+            <field name="name">SACCO Statement Import Company Isolation</field>
+            <field name="model_id" ref="model_sacco_statement_import"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('account.group_account_user'))]"/>
+        </record>
+
+        <record id="rule_sacco_statement_import_line_company_isolation" model="ir.rule">
+            <field name="name">SACCO Statement Import Line Company Isolation</field>
+            <field name="model_id" ref="model_sacco_statement_import_line"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('account.group_account_user'))]"/>
+        </record>
+
+        <record id="rule_sacco_period_close_company_isolation" model="ir.rule">
+            <field name="name">SACCO Period Close Company Isolation</field>
+            <field name="model_id" ref="model_sacco_period_close"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('account.group_account_manager'))]"/>
+        </record>
+    </data>
+</odoo>

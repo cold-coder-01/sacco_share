@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sacco_share_user,sacco.share user,model_sacco_share,base.group_user,1,1,1,1
+access_sacco_dividend_wizard_user,sacco.dividend.wizard user,model_sacco_dividend_wizard,base.group_user,1,1,1,1
+access_sacco_dividend_wizard_line_user,sacco.dividend.wizard.line user,model_sacco_dividend_wizard_line,base.group_user,1,1,1,1
+access_sacco_interbranch_transfer_teller,sacco.interbranch.transfer teller,model_sacco_interbranch_transfer,sacco_base.group_sacco_teller,1,1,1,0
+access_sacco_interbranch_transfer_manager,sacco.interbranch.transfer manager,model_sacco_interbranch_transfer,sacco_base.group_sacco_manager,1,1,1,1
+access_sacco_journal_template_manager,sacco.journal.template manager,model_sacco_journal_template,sacco_base.group_sacco_manager,1,1,1,1
+access_sacco_journal_template_line_manager,sacco.journal.template.line manager,model_sacco_journal_template_line,sacco_base.group_sacco_manager,1,1,1,1
+access_sacco_statement_import_account_user,sacco.statement.import account user,model_sacco_statement_import,account.group_account_user,1,1,1,1
+access_sacco_statement_import_line_account_user,sacco.statement.import.line account user,model_sacco_statement_import_line,account.group_account_user,1,1,1,1
+access_sacco_period_close_account_manager,sacco.period.close account manager,model_sacco_period_close,account.group_account_manager,1,1,1,1
+access_sacco_move_reverse_wizard_account_manager,sacco.move.reverse.wizard account manager,model_sacco_move_reverse_wizard,account.group_account_manager,1,1,1,1
+access_sacco_pearls_report_manager,sacco.pearls.report manager,model_sacco_pearls_report,sacco_base.group_sacco_manager,1,1,1,1
+access_sacco_pearls_report_savings_trend_manager,sacco.pearls.report.savings.trend manager,model_sacco_pearls_report_savings_trend,sacco_base.group_sacco_manager,1,1,1,1
+access_sacco_pearls_report_loan_trend_manager,sacco.pearls.report.loan.trend manager,model_sacco_pearls_report_loan_trend,sacco_base.group_sacco_manager,1,1,1,1

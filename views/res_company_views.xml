@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_inherit_sacco_accounting_bridge" model="ir.ui.view">
+        <field name="name">res.company.form.sacco.accounting.bridge</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="sacco_base.view_company_form_inherit_sacco_regulatory"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[.//field[@name='sacco_branch_name']]/group" position="inside">
+                <group string="SACCO Accounting Bridge">
+                    <field name="sacco_journal_id"/>
+                    <field name="branch_analytic_account_id"/>
+                    <field name="savings_liability_account_id"/>
+                    <field name="loan_asset_account_id"/>
+                    <field name="loan_loss_allowance_account_id"/>
+                    <field name="loan_interest_receivable_account_id"/>
+                    <field name="loan_interest_income_account_id"/>
+                    <field name="share_capital_account_id"/>
+                    <field name="fee_income_account_id"/>
+                    <field name="interbranch_clearing_account_id"/>
+                    <field name="suspense_clearing_account_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

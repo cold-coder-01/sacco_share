@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_sacco_adjustment" model="ir.ui.view">
+        <field name="name">account.move.form.sacco.adjustment</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_sacco_reverse"
+                    type="object"
+                    string="SACCO Reverse"
+                    class="btn-secondary"
+                    invisible="state != 'posted'"
+                    groups="account.group_account_manager"
+                />
+                <button
+                    name="action_signoff_sacco_adjustment"
+                    type="object"
+                    string="Manager Sign Off"
+                    class="btn-secondary"
+                    invisible="not is_sacco_adjustment or state != 'draft' or manager_approval_id"
+                    groups="sacco_base.group_sacco_manager"
+                />
+            </xpath>
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="is_sacco_adjustment" groups="account.group_account_user"/>
+                <field
+                    name="manager_approval_id"
+                    readonly="1"
+                    invisible="not is_sacco_adjustment"
+                    groups="account.group_account_user"
+                />
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group
+                    string="SACCO Adjustment Control"
+                    invisible="not is_sacco_adjustment"
+                    groups="account.group_account_user"
+                >
+                    <field name="adjustment_reason" required="is_sacco_adjustment"/>
+                </group>
+                <group string="SACCO Audit Reversal" invisible="not is_sacco_linked_reversal">
+                    <field name="is_sacco_linked_reversal" readonly="1"/>
+                    <field name="sacco_linked_reversal_id" readonly="1"/>
+                    <field name="sacco_reversal_error_reason" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sacco_interbranch_transfer_list" model="ir.ui.view">
+        <field name="name">sacco.interbranch.transfer.list</field>
+        <field name="model">sacco.interbranch.transfer</field>
+        <field name="arch" type="xml">
+            <list string="Inter-Branch Transfers">
+                <field name="name"/>
+                <field name="transfer_date"/>
+                <field name="from_branch_id"/>
+                <field name="to_branch_id"/>
+                <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sacco_interbranch_transfer_form" model="ir.ui.view">
+        <field name="name">sacco.interbranch.transfer.form</field>
+        <field name="model">sacco.interbranch.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Inter-Branch Transfer">
+                <header>
+                    <button
+                        name="action_mark_transit"
+                        type="object"
+                        string="Send To Transit"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                        groups="sacco_base.group_sacco_teller,sacco_base.group_sacco_manager"
+                    />
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Confirm Receipt"
+                        class="btn-primary"
+                        invisible="state != 'transit'"
+                        groups="sacco_base.group_sacco_manager"
+                    />
+                    <button
+                        name="action_view_transit_move"
+                        type="object"
+                        string="View Transit Entry"
+                        class="btn-secondary"
+                        invisible="not transit_move_id"
+                    />
+                    <button
+                        name="action_view_confirmation_move"
+                        type="object"
+                        string="View Confirmation Entry"
+                        class="btn-secondary"
+                        invisible="not confirmation_move_id"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,transit,confirmed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="transfer_date" readonly="state != 'draft'"/>
+                            <field name="from_branch_id" readonly="state != 'draft'"/>
+                            <field name="to_branch_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="state != 'draft'"/>
+                            <field name="transit_move_id" readonly="1"/>
+                            <field name="confirmation_move_id" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sacco_journal_template_list" model="ir.ui.view">
+        <field name="name">sacco.journal.template.list</field>
+        <field name="model">sacco.journal.template</field>
+        <field name="arch" type="xml">
+            <list string="Journal Templates">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="journal_id"/>
+                <field name="base_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sacco_journal_template_form" model="ir.ui.view">
+        <field name="name">sacco.journal.template.form</field>
+        <field name="model">sacco.journal.template</field>
+        <field name="arch" type="xml">
+            <form string="Journal Template">
+                <header>
+                    <button
+                        name="action_generate_entry"
+                        type="object"
+                        string="Generate Entry"
+                        class="btn-primary"
+                        groups="sacco_base.group_sacco_manager"
+                    />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id"/>
+                            <field name="journal_id"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="base_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="analytic_account_id"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" nolabel="1">
+                        <list editable="bottom" string="Template Lines">
+                            <field name="sequence" widget="handle"/>
+                            <field name="label"/>
+                            <field name="account_id"/>
+                            <field name="entry_type"/>
+                            <field name="ratio"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sacco_interbranch_transfer" model="ir.actions.act_window">
+        <field name="name">Inter-Branch Transfers</field>
+        <field name="res_model">sacco.interbranch.transfer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_sacco_journal_template" model="ir.actions.act_window">
+        <field name="name">Journal Templates</field>
+        <field name="res_model">sacco.journal.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_sacco_interbranch_transfer"
+        name="Inter-Branch Transfers"
+        parent="menu_sacco_finance"
+        action="action_sacco_interbranch_transfer"
+        sequence="20"
+        groups="sacco_base.group_sacco_teller,sacco_base.group_sacco_manager"
+    />
+
+    <menuitem
+        id="menu_sacco_journal_template"
+        name="Journal Templates"
+        parent="menu_sacco_finance"
+        action="action_sacco_journal_template"
+        sequence="30"
+        groups="sacco_base.group_sacco_manager"
+    />
+</odoo>

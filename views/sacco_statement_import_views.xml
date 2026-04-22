@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sacco_statement_import_list" model="ir.ui.view">
+        <field name="name">sacco.statement.import.list</field>
+        <field name="model">sacco.statement.import</field>
+        <field name="arch" type="xml">
+            <list string="Statement Imports">
+                <field name="date_imported"/>
+                <field name="statement_type"/>
+                <field name="company_id"/>
+                <field name="matched_line_count"/>
+                <field name="unmatched_line_count"/>
+                <field name="duplicate_line_count"/>
+                <field name="generated_transaction_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sacco_statement_import_form" model="ir.ui.view">
+        <field name="name">sacco.statement.import.form</field>
+        <field name="model">sacco.statement.import</field>
+        <field name="arch" type="xml">
+            <form string="Statement Import">
+                <header>
+                    <button
+                        name="action_process_statement"
+                        type="object"
+                        string="Process Statement"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_view_unmatched_rows"
+                        type="object"
+                        string="Review Unmatched Rows"
+                        class="btn-secondary"
+                        invisible="unmatched_line_count == 0"
+                    />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="statement_type"/>
+                            <field name="company_id"/>
+                            <field name="date_imported" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="import_filename" invisible="1"/>
+                            <field name="import_file" filename="import_filename"/>
+                        </group>
+                    </group>
+                    <group string="Import Summary" col="4">
+                        <field name="matched_line_count" readonly="1"/>
+                        <field name="unmatched_line_count" readonly="1"/>
+                        <field name="duplicate_line_count" readonly="1"/>
+                        <field name="generated_transaction_count" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Imported Rows">
+                            <field name="line_ids" nolabel="1">
+                                <list string="Imported Rows">
+                                    <field name="sequence"/>
+                                    <field name="statement_date"/>
+                                    <field name="description"/>
+                                    <field name="raw_identifier"/>
+                                    <field name="member_id"/>
+                                    <field name="manual_member_id"/>
+                                    <field name="bank_reference"/>
+                                    <field name="amount"/>
+                                    <field name="match_status" widget="badge"/>
+                                    <field name="suspense_move_id"/>
+                                    <field name="reclass_move_id"/>
+                                    <button name="action_retry_match" type="object" string="Retry Match"/>
+                                    <button
+                                        name="action_create_transaction"
+                                        type="object"
+                                        string="Create Draft Transaction"
+                                        invisible="transaction_id or match_status == 'duplicate'"
+                                    />
+                                    <field name="transaction_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sacco_statement_import_line_list" model="ir.ui.view">
+        <field name="name">sacco.statement.import.line.list</field>
+        <field name="model">sacco.statement.import.line</field>
+        <field name="arch" type="xml">
+            <list string="Statement Import Lines">
+                <field name="import_id"/>
+                <field name="statement_date"/>
+                <field name="description"/>
+                <field name="raw_identifier"/>
+                <field name="member_id"/>
+                <field name="manual_member_id"/>
+                <field name="bank_reference"/>
+                <field name="amount"/>
+                <field name="match_status" widget="badge"/>
+                <field name="suspense_move_id"/>
+                <field name="reclass_move_id"/>
+                <field name="transaction_id"/>
+                <button name="action_retry_match" type="object" string="Retry Match"/>
+                <button
+                    name="action_create_transaction"
+                    type="object"
+                    string="Create Draft Transaction"
+                    invisible="transaction_id or match_status == 'duplicate'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sacco_statement_import_line_form" model="ir.ui.view">
+        <field name="name">sacco.statement.import.line.form</field>
+        <field name="model">sacco.statement.import.line</field>
+        <field name="arch" type="xml">
+            <form string="Statement Row">
+                <header>
+                    <button name="action_retry_match" type="object" string="Retry Match" class="btn-secondary"/>
+                    <button
+                        name="action_create_transaction"
+                        type="object"
+                        string="Create Draft Transaction"
+                        class="btn-primary"
+                        invisible="transaction_id or match_status == 'duplicate'"
+                    />
+                    <field name="match_status" widget="statusbar" statusbar_visible="matched,unmatched,duplicate"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="import_id" readonly="1"/>
+                            <field name="statement_date"/>
+                            <field name="bank_reference"/>
+                            <field name="amount"/>
+                        </group>
+                        <group>
+                            <field name="raw_identifier" readonly="1"/>
+                            <field name="member_id" readonly="1"/>
+                            <field name="manual_member_id"/>
+                            <field name="suspense_move_id" readonly="1"/>
+                            <field name="reclass_move_id" readonly="1"/>
+                            <field name="transaction_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                        <field name="notes"/>
+                        <field name="raw_payload" widget="text" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sacco_statement_import_search" model="ir.ui.view">
+        <field name="name">sacco.statement.import.search</field>
+        <field name="model">sacco.statement.import</field>
+        <field name="arch" type="xml">
+            <search string="Statement Imports">
+                <field name="statement_type"/>
+                <field name="company_id"/>
+                <filter string="Has Unmatched" name="has_unmatched" domain="[('unmatched_line_count', '&gt;', 0)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_sacco_statement_import_line_search" model="ir.ui.view">
+        <field name="name">sacco.statement.import.line.search</field>
+        <field name="model">sacco.statement.import.line</field>
+        <field name="arch" type="xml">
+            <search string="Statement Rows">
+                <field name="description"/>
+                <field name="raw_identifier"/>
+                <field name="bank_reference"/>
+                <field name="manual_member_id"/>
+                <filter string="Unmatched" name="unmatched" domain="[('match_status', '=', 'unmatched')]"/>
+                <filter string="Duplicate" name="duplicate" domain="[('match_status', '=', 'duplicate')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Import Batch" name="group_import" context="{'group_by': 'import_id'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by': 'match_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sacco_statement_import" model="ir.actions.act_window">
+        <field name="name">Statement Imports</field>
+        <field name="res_model">sacco.statement.import</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sacco_statement_import_search"/>
+    </record>
+
+    <record id="action_sacco_statement_unmatched_rows" model="ir.actions.act_window">
+        <field name="name">Unmatched Rows</field>
+        <field name="res_model">sacco.statement.import.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sacco_statement_import_line_search"/>
+        <field name="domain">[('match_status', '=', 'unmatched')]</field>
+    </record>
+
+    <menuitem
+        id="menu_sacco_statement_import"
+        name="Statement Imports"
+        parent="menu_sacco_finance"
+        action="action_sacco_statement_import"
+        sequence="40"
+        groups="account.group_account_user"
+    />
+
+    <menuitem
+        id="menu_sacco_statement_unmatched"
+        name="Unmatched Rows"
+        parent="menu_sacco_finance"
+        action="action_sacco_statement_unmatched_rows"
+        sequence="50"
+        groups="account.group_account_user"
+    />
+</odoo>

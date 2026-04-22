@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sacco_share_list" model="ir.ui.view">
+        <field name="name">sacco.share.list</field>
+        <field name="model">sacco.share</field>
+        <field name="arch" type="xml">
+            <list string="Shares">
+                <field name="partner_id"/>
+                <field name="purchase_date"/>
+                <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sacco_share_form" model="ir.ui.view">
+        <field name="name">sacco.share.form</field>
+        <field name="model">sacco.share</field>
+        <field name="arch" type="xml">
+            <form string="Share">
+                <header>
+                    <button
+                        name="action_confirm"
+                        string="Confirm"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_view_journal_entry"
+                        string="View Journal Entry"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not move_id"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="purchase_date" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" readonly="state != 'draft'"/>
+                            <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="state != 'draft'"/>
+                            <field name="company_id" readonly="state != 'draft'"/>
+                            <field name="move_id" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sacco_share_search" model="ir.ui.view">
+        <field name="name">sacco.share.search</field>
+        <field name="model">sacco.share</field>
+        <field name="arch" type="xml">
+            <search string="Shares">
+                <field name="partner_id"/>
+                <field name="purchase_date"/>
+                <group expand="0" string="Group By">
+                    <filter string="Member" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Purchase Date" name="group_purchase_date" context="{'group_by': 'purchase_date'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sacco_share" model="ir.actions.act_window">
+        <field name="name">Shares</field>
+        <field name="res_model">sacco.share</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sacco_share_search"/>
+    </record>
+
+    <menuitem
+        id="menu_sacco_finance"
+        name="Finance"
+        parent="sacco_member.menu_sacco_root"
+        sequence="40"
+        groups="sacco_base.group_sacco_teller,sacco_base.group_sacco_manager,account.group_account_user"
+    />
+
+    <menuitem
+        id="menu_sacco_share"
+        name="Shares"
+        parent="menu_sacco_finance"
+        action="action_sacco_share"
+        sequence="10"
+        groups="sacco_base.group_sacco_teller,sacco_base.group_sacco_manager"
+    />
+</odoo>
